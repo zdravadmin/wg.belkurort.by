@@ -111,7 +111,7 @@ var RemoteGet = function () {
 			return "";
 		};
 	}
-	
+
 	self.copyInfoByNameLeadToNameContact = function() {
 			$('[name="lead[NAME]"]').on('change', async (event) => {
 				const leadName = event.target.value;
@@ -234,6 +234,7 @@ var RemoteGet = function () {
 	self.setPrice = function (val) {
 			$('input[name="lead[PRICE]"]').val(val).change();
 			$('.js-control-pretty-price').val(val).change();
+			document.getElementById("save_and_close_contacts_link").click();
 	}
 
 	self.correctPrice = function () {
@@ -265,13 +266,13 @@ var RemoteGet = function () {
 		// console.log('price calc scheduled')
 		if(self.priceScheduled == true)
 			return;
-		
+
 		self.priceScheduled = true;
 		setTimeout( () => {
-			self.raschetsCen() 
+			self.raschetsCen()
 			self.priceScheduled = false;
 			// console.log('price calc ready')
-		}, 1001);
+		}, 2000);
 	}
 
 	self.raschetsCen = function () {
@@ -327,7 +328,7 @@ var RemoteGet = function () {
 		// const datefrom = new Date(datefromval.split(".")[2] + "-" + datefromval.split(".")[1] + "-" + datefromval.split(".")[0]);
 		const datetoval = $('input[name="CFV[305205]"]').val();
 		// const dateto = new Date(datetoval.split(".")[2] + "-" + datetoval.split(".")[1] + "-" + datetoval.split(".")[0]);
-		
+
 		if(!cdays && !!datefromval && !!datetoval) self.mathdays();
 	}
 
@@ -428,9 +429,9 @@ var RemoteGet = function () {
 		self.isUDP = function() {
 			const sanId = $('input[name="CFV[305089]"]').val();
 			return [
-				// '458451', 
-				'486053', 
-				'473417', 
+				// '458451',
+				'486053',
+				'473417',
 				'452097'].includes(sanId) && ![23654798].includes(AMOCRM.data.current_card.id)
 		}
 
@@ -439,7 +440,7 @@ var RemoteGet = function () {
 			const touroperator = $('input[name="CFV[339925]"]').val();
 
 			if(self.isUDP() && touroperator != '493015') {
-				
+
 				$('input[name="CFV[339925]"]').parent().find('button').click()
 				$('input[name="CFV[339925]"]').parent().find('li[data-value="493015"]').click()
 
@@ -500,7 +501,7 @@ var RemoteGet = function () {
 								var f = fields[i].replace(/&quot;/g, "");
 								f = f.replace(/\\/g, "");
 								f = f.replace(/'/g, "");
-								
+
 								t = t + '<li data-value=\'' + f + '\' data-color="" class="control--select--list--item    " style=""><span class="control--select--list--item-inner" title="' + f + '">' + f + '</span></li>';
 							}
 							t = t + '</ul><button class="control--select--button   " tabindex="" type="button" data-value=""><span class="control--select--button-inner">' + typeAppartField + '</span></button><input type="hidden" class="control--select--input " id="" name="typeAppart" value="" data-prev-value=""></div></div></div>';
@@ -607,7 +608,7 @@ var RemoteGet = function () {
 			if(st === 142) {
 				statuses[0].parentNode.parentNode.style.display = 'none';
 			}
-			
+
 			// const managers = self.managers.filter(mngr => mngr.is_admin === 'N')
 			// const isMngr = managers.find(mngr => mngr.id == self.amouser_id);
 			const managers_ids = [
@@ -688,7 +689,7 @@ var RemoteGet = function () {
 
 		self.hidePiplinesInLeadCard = function (exceptionUsersId, exceptionPiplinesId) {
 			if (exceptionUsersId.find(user => user == self.amouser_id)) return;
-			
+
 			let pipeline
 				if (AMOCRM.data.current_entity == "leads") {
 					$('label.pipeline-select__caption[for^="pipeline_"]').each((i, e) => {
@@ -776,7 +777,7 @@ var RemoteGet = function () {
 			const declinedUsers = [3406348, 3449320, 12335137, 9567381]
 			if (!declinedUsers.includes(self.amouser_id)) {
 				$('[name="CFV[305333]"]').parent().find('ul').find('li').each((index, el) => {
-					if (["437779", ""].indexOf(el.dataset.value) == -1 
+					if (["437779", ""].indexOf(el.dataset.value) == -1
 							&& !self.isAllCurrencyCoundition()) {
 						el.style.display = "none"
 					} else {
@@ -792,7 +793,7 @@ var RemoteGet = function () {
 			const declinedStatuses = ["142", "26726761"]
 			const declinedUsers = [3504832]
 
-			if (!self.isAllCurrencyCoundition() && 
+			if (!self.isAllCurrencyCoundition() &&
 					valuta.val() != "437779" &&
 					!declinedStatuses.includes(statusId) &&
 					!declinedUsers.includes(AMOCRM.data.current_card.user.id)) {
@@ -1062,7 +1063,7 @@ var RemoteGet = function () {
 		self.isAdmin = function() {
 			return [3406348].indexOf(self.amouser_id) != -1
 		}
-		
+
 		self.guestFinder = () => {
 			// выбираем нужный элемент
 			const searchSuggestContainer = document.querySelector('#search-suggest-drop-down-menu');
@@ -1103,10 +1104,10 @@ var RemoteGet = function () {
 				const old = {}
 
 				const makeQuery = async (query) => {
-					
+
 					if(!query) return [];
 					const response = await fetch(`https://wg.belkurort.by/widget/guests/getLeadsByGuest.php?query=${query}`, {
-									method: 'GET',     
+									method: 'GET',
 									headers: {
 										'Content-Type': 'application/json',
 										'Auth': 'nYK4dxa{bFQoQEEq%AibWTrW'
@@ -1125,7 +1126,7 @@ var RemoteGet = function () {
 				const isTheSameQuery = query => (old.query && old.result && (query.indexOf(old.query) !== -1));
 
 				const getResultFromOld = query => old.result.filter(el => el.fio.toLowerCase().indexOf(query) !== -1);
-				
+
 				return async (_) => {
 					const query = getQuery();
 
@@ -1140,12 +1141,12 @@ var RemoteGet = function () {
 							old.result = result;
 							old.query = query;
 						}
-						
+
 						const html = leadsBlockHtml(result, 5);
 						searchSuggestContainer.insertAdjacentHTML('afterbegin', html);
-						
+
 						const button = searchSuggestContainer.querySelector('#offsetGuests');
-						
+
 						if(button) {
 							button.onclick = e => {
 								e.preventDefault();
@@ -1208,9 +1209,9 @@ var RemoteGet = function () {
 			const $banketListField = $(`[name="CFV[${BANKET_LIST_FIELD_ID}]"]`);
 			const $banketCostField = $(`[name="CFV[${BANKET_COST_FIELD_ID}]"]`);
 
-			const banketFields = [	
-															$banket, 
-															$('[name="CFV[396460]"]'), 
+			const banketFields = [
+															$banket,
+															$('[name="CFV[396460]"]'),
 															$('[name="CFV[758042]"]'),
 														];
 
@@ -1235,7 +1236,7 @@ var RemoteGet = function () {
 				const checkOutYear = new Date($checkOut.val().replace(/(\d+).(\d+).(\d+)/, '$3/$2/$1')).getFullYear();
 				// const isBanketOn = checkInYear < checkOutYear;
 				const isBanketOn = false;
-				
+
 				banketFields.forEach(field => {
 					if(isBanketOn) {
 						showField(field)
@@ -1281,7 +1282,7 @@ var RemoteGet = function () {
 						$field.val(' ').change()
 						setTimeout(() => {
 							$field.val('').change()
-						}, 300) // С этим значением происходит сброс предыдущей валидации. Выявлено эксперементальным путём. 
+						}, 300) // С этим значением происходит сброс предыдущей валидации. Выявлено эксперементальным путём.
 					}, 0);
 			}
 			function hideField($field) {
@@ -1335,15 +1336,15 @@ var RemoteGet = function () {
 		self.stopAccomodationSale = () => {
 			const banSan = [
 											// {
-											// 	id: 537355, 
+											// 	id: 537355,
 											// 	name: "Свитязь"
 											// },
 											{
-												id: 473989, 
+												id: 473989,
 												name: "Серебряные ключи"
 											},
 											{
-												id: 471283, 
+												id: 471283,
 												name: "Жемчужина",
 												hiddenRules: [
 													{
@@ -1355,7 +1356,7 @@ var RemoteGet = function () {
 												],
 											},
 											// {
-											// 	id: 495425, 
+											// 	id: 495425,
 											// 	name: "Магистральный",
 											// 	hiddenRules: [
 											// 		{
@@ -1367,7 +1368,7 @@ var RemoteGet = function () {
 											// 	],
 											// },
 											{
-												id: 515567, 
+												id: 515567,
 												name: "Лесное",
 												hiddenRules: [
 													{
@@ -1379,7 +1380,7 @@ var RemoteGet = function () {
 												],
 											},
 											// {
-											// 	id: 471283, 
+											// 	id: 471283,
 											// 	name: "Жемчужина",
 											// 	hiddenRules: [
 											// 		{
@@ -1391,7 +1392,7 @@ var RemoteGet = function () {
 											// 	],
 											// },
 											// {
-											// 	id: 471189, 
+											// 	id: 471189,
 											// 	name: "Ленина",
 											// 	hiddenRules: [
 											// 		{
@@ -1403,7 +1404,7 @@ var RemoteGet = function () {
 											// 	],
 											// },
 											{
-												id: 501963, 
+												id: 501963,
 												name: "Березина",
 												hiddenRules: [
 													{
@@ -1415,7 +1416,7 @@ var RemoteGet = function () {
 												],
 											},
 											{
-												id: 730657, 
+												id: 730657,
 												name: "Железнодорожник",
 												hiddenRules: [
 													{
@@ -1427,7 +1428,7 @@ var RemoteGet = function () {
 												],
 											},
 											{
-												id: 485755, 
+												id: 485755,
 												name: "Нарочанский берег",
 												hiddenRules: [{
 													fn: () => true,
@@ -1492,7 +1493,7 @@ var RemoteGet = function () {
 					$sanik.parent().find('ul.control--select--list')[0]?.childNodes.forEach(li => {
 							$(li).show();
 							if(bannedSanListIds().includes(li.dataset?.value)) $(li).hide();
-					})  
+					})
 			}
 
 			function hideFindModulePoints() {
@@ -1500,7 +1501,7 @@ var RemoteGet = function () {
 							mutations.forEach(function (mutation) {
 													if(!mutation.target.classList.contains('cf_select_search_input_inner')) return;
 													if(!mutation.addedNodes[0]?.classList.contains('searched_list_elements')) return;
-													
+
 													mutation.addedNodes[0].childNodes.forEach(li => {
 														if(bannedSanListIds().includes(li.value)) $(li).hide();
 													})
@@ -1588,7 +1589,7 @@ var RemoteGet = function () {
 				})
 			}
 		}
-		
+
 		this.callbacks = {
 			render: function () {
 				self.perenosPoley();
