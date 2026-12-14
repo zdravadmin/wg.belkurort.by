@@ -694,6 +694,8 @@ define(['jquery','lib/components/base/modal'], function($, Modal) {
 				return false;
 			}
 			self.fetchComissions = async function(sum, infoSum = sum) {
+				if (AMOCRM.data.current_card.model.attributes['lead[STATUS]'] === '142') return;
+
 				const response = await fetch('/api/v4/leads', {
 					method: 'PATCH',
 					headers: {
@@ -774,6 +776,8 @@ define(['jquery','lib/components/base/modal'], function($, Modal) {
 
 
 			self.setComissions = async function (dv = self.valutes[$('input[name="CFV[305333]"]').val()]) {
+				if (AMOCRM.data.current_card.model.attributes['lead[STATUS]'] === '142') return;
+
 				console.log('загрузка.');
 				const sanik = () => $('[name="CFV[305089]"]').val();
 				const checkIn = () => new Date(AMOCRM.data.current_card.model.attributes['CFV[305203]'].replace(/(\d+).(\d+).(\d+)/, '$3/$2/$1'));
